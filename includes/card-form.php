@@ -11,19 +11,7 @@
  *   $cardId      - (optional) id of the card being updated, sent as a hidden field
  */
 
-/** Prints the error message for one field, if it has one. */
-function field_error(array $errors, string $field): void
-{
-    if (isset($errors[$field])) {
-        echo '<p class="field-error" id="' . $field . '-error">' . htmlspecialchars($errors[$field]) . '</p>';
-    }
-}
-
-/** Adds aria attributes so screen readers announce the field's error. */
-function error_attrs(array $errors, string $field): string
-{
-    return isset($errors[$field]) ? ' aria-invalid="true" aria-describedby="' . $field . '-error"' : '';
-}
+require_once __DIR__ . '/form-helpers.php';
 ?>
 <?php if ($errors): ?>
   <div class="error-summary" role="alert">

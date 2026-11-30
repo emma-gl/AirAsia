@@ -4,10 +4,11 @@
  *
  * Pages may set these before requiring this file:
  *   $pageTitle - text shown in the browser tab (defaults to "AirAsia Rewards")
- *   $basePath  - path back to the project root ("" for root pages, "../" for tests/)
- */
-$pageTitle = $pageTitle ?? 'AirAsia Rewards';
-$basePath  = $basePath ?? '';
+*/
+$pageTitle      = $pageTitle ?? 'AirAsia Rewards';
+$basePath       = $basePath ?? '';
+$bodyClass      = $bodyClass ?? '';
+$showSiteHeader = $showSiteHeader ?? true;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -17,6 +18,8 @@ $basePath  = $basePath ?? '';
   <title><?= htmlspecialchars($pageTitle) ?> | AirAsia Rewards</title>
   <link rel="stylesheet" href="<?= htmlspecialchars($basePath) ?>css/styles.css">
 </head>
-<body>
+<body<?= $bodyClass !== '' ? ' class="' . htmlspecialchars($bodyClass) . '"' : '' ?>>
+<?php if ($showSiteHeader): ?>
   <header class="site-header">
     <a href="<?= htmlspecialchars($basePath) ?>card-list.php" class="logo">AirAsia <span>Rewards</span></a>
+<?php endif; ?>

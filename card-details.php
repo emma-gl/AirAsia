@@ -1,5 +1,7 @@
 <?php
 /* Use case: View details of one gift card */
+require_once __DIR__ . '/includes/authorization.php';
+require_permission('view_cards');
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/validation.php';
 require_once __DIR__ . '/includes/load-card.php';  // validates card_id and sets $card
@@ -48,8 +50,13 @@ require_once __DIR__ . '/includes/nav.php';
       </div>
 
       <div class="button-row">
-        <a href="card-update.php?card_id=<?= $cardIdParam ?>" class="btn">Update Gift Card</a>
-        <a href="card-delete.php?card_id=<?= $cardIdParam ?>" class="btn btn-danger">Delete Gift Card</a>
+        <?php if (can('redeem')): ?>
+          <a href="redeem.php?card_id=<?= $cardIdParam ?>" class="btn">Redeem This Card</a>
+        <?php endif; ?>
+        <?php if (can('manage_cards')): ?>
+          <a href="card-update.php?card_id=<?= $cardIdParam ?>" class="btn">Update Gift Card</a>
+          <a href="card-delete.php?card_id=<?= $cardIdParam ?>" class="btn btn-danger">Delete Gift Card</a>
+        <?php endif; ?>
         <a href="card-list.php" class="btn btn-secondary">Return to Gift Card List</a>
       </div>
     </article>

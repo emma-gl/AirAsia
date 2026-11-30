@@ -1,14 +1,20 @@
--- AirAsia Rewards Redemption System - SQLite schema (HW3)
--- Table and column names follow the AirAsia Requirements Document.
---
--- ACCOUNT.userId refers to the USER table, which is created in HW4 along with login.
--- The foreign key constraint is added then; for now userId is a required integer.
--- ACCOUNT and GIFTCARD are related through the REDEMPTION table (also HW4).
 
 PRAGMA foreign_keys = ON;
 
-DROP TABLE IF EXISTS GIFTCARD;
+
+DROP TABLE IF EXISTS REDEMPTION;
 DROP TABLE IF EXISTS ACCOUNT;
+DROP TABLE IF EXISTS GIFTCARD;
+DROP TABLE IF EXISTS "USER";
+
+CREATE TABLE USER (
+    userId  INTEGER PRIMARY KEY AUTOINCREMENT,             
+    userName    VARCHAR(100) NOT NULL UNIQUE,                        
+    password    VARCHAR(100) NOT NULL,                             
+    firstName   VARCHAR(100) NOT NULL,                              
+    lastName    VARCHAR(100) NOT NULL,                             
+    role    VARCHAR(100) NOT NULL CHECK (role IN ('Admin', 'Customer')) 
+);
 
 -- Account table data structure
 CREATE TABLE ACCOUNT (
@@ -26,3 +32,15 @@ CREATE TABLE GIFTCARD (
     cardValue  FLOAT        NOT NULL CHECK (cardValue > 0),         -- float(10)
     points     INT          NOT NULL CHECK (points > 0)             -- int(50): points required to redeem
 );
+
+CREATE TABLE REDEMPTION (
+    redeemId    INTEGER PRIMARY KEY AUTOINCREMENT,        
+    date    VARCHAR(100) NOT NULL,                          
+    accountId   INT NOT NULL    REFERENCES ACCOUNT (accountId) ON DELETE RESTRICT,
+    cardId  INT NOT NULL    REFERENCES GIFTCARD (cardId) ON DELETE RESTRICT,
+    pointsRedeemed  INT NOT NULL CHECK (pointsRedeemed > 0)
+);
+
+CREATE INDEX idx_account_user      ON ACCOUNT (userId);
+CREATE INDEX idx_redemption_account ON REDEMPTION (accountId);
+CREATE INDEX idx_redemption_card    ON REDEMPTION (cardId);

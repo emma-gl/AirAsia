@@ -32,3 +32,34 @@ function get_gift_card(PDO $pdo, int $cardId): ?array
 
     return $card === false ? null : $card;
 }
+
+function get_user_accounts(PDO $pdo, int $userId): array
+{
+    $stmt = $pdo->prepare(
+        'SELECT accountId, userId, accountType, points
+           FROM ACCOUNT
+          WHERE userId = :userId
+          ORDER BY accountId'
+    );
+    $stmt->execute([':userId' => $userId]);
+    return $stmt->fetchAll();
+}
+
+function get_user_account(PDO $pdo, int $accountId, int $userId): ?array
+{
+    $stmt = $pdo->prepare(
+        'SELECT accountId, userId, accountType, points
+           FROM ACCOUNT
+          WHERE accountId = :accountId AND userId = :userId'
+    );
+    $stmt->execute([':accountId' => $accountId, ':userId' => $userId]);
+    $account = $stmt->fetch();
+    return $account === false ? null : $account;
+}
+
+function username_exists(PDO $pdo, string $username): bool
+{
+    $stmt = $pdo->prepare('SELECT 1 FROM USER WHERE lower(userName) = lower(:userName)');
+    $stmt->execute([':userName' => $username]);
+    return $stmt->fetchColumn() !== false;
+}

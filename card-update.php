@@ -1,5 +1,7 @@
 <?php
 /* Use case: Update data for one gift card */
+require_once __DIR__ . '/includes/authorization.php';
+require_permission('manage_cards');
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/validation.php';
 require_once __DIR__ . '/includes/load-card.php';  // validates card_id and sets $card, $cardId

@@ -16,7 +16,9 @@ $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec(file_get_contents(__DIR__ . '/schema.sql'));
 $pdo->exec(file_get_contents(__DIR__ . '/seed.sql'));
 
-$accounts  = $pdo->query('SELECT COUNT(*) FROM ACCOUNT')->fetchColumn();
-$giftCards = $pdo->query('SELECT COUNT(*) FROM GIFTCARD')->fetchColumn();
+$counts = [];
+foreach (['"USER"' => 'USER', 'ACCOUNT' => 'ACCOUNT', 'GIFTCARD' => 'GIFTCARD', 'REDEMPTION' => 'REDEMPTION'] as $table => $label) {
+    $counts[] = $pdo->query("SELECT COUNT(*) FROM {$table}")->fetchColumn() . " {$label}";
+}
 
-echo "rewards.db rebuilt: {$accounts} ACCOUNT rows, {$giftCards} GIFTCARD rows." . PHP_EOL;
+echo 'rewards.db rebuilt: ' . implode(', ', $counts) . ' rows.' . PHP_EOL;

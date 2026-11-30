@@ -130,3 +130,110 @@ function validate_gift_card(array $input): array
 
     return [$values, $errors];
 }
+
+const ACCOUNT_TYPES        = ['Standard', 'Premium', 'Platinum'];
+const USERNAME_PATTERN     = '/^[A-Za-z0-9._-]{3,100}$/';
+const PERSON_NAME_MAX      = 100;
+const PASSWORD_MIN_LENGTH  = 8;
+const PASSWORD_MAX_BYTES   = 72;
+
+function validate_record_id($value): ?int
+{
+    return validate_card_id($value);
+}
+
+function input_password(array $source, string $key): string
+{
+    $value = $source[$key] ?? '';
+    return is_string($value) ? $value : '';
+}
+
+function validate_username(string $username): ?string
+{
+    if ($username === '') {
+        return 'Username is required.';
+    }
+    if (!preg_match(USERNAME_PATTERN, $username)) {
+        return 'Username must be 3 to 100 characters and use only letters, numbers, periods, hyphens, or underscores.';
+    }
+    return null;
+}
+
+function validate_password(string $password, string $confirm): ?string
+{
+    if ($password === '') {
+        return 'Password is required.';
+    }
+    if (!preg_match('//u', $password)) {
+        return 'Password contains characters that are not allowed.';
+    }
+    if (preg_match_all('/./us', $password) < PASSWORD_MIN_LENGTH) {
+        return 'Password must be at least ' . PASSWORD_MIN_LENGTH . ' characters.';
+    }
+    if (strlen($password) > PASSWORD_MAX_BYTES) {
+        return 'Password must be ' . PASSWORD_MAX_BYTES . ' characters or fewer.';
+    }
+    if ($password !== $confirm) {
+        return 'Password and Confirm Password do not match.';
+    }
+    return null;
+}
+
+function validate_person_name(string $name, string $label): ?string
+{
+    if ($name === '') {
+        return $label . ' is required.';
+    }
+    if (!preg_match('/^.{1,' . PERSON_NAME_MAX . '}$/us', $name)) {
+        return $label . ' must be ' . PERSON_NAME_MAX . ' characters or fewer.';
+    }
+    return null;
+}
+
+function validate_account_type(string $type): ?string
+{
+    if ($type === '') {
+        return 'Account Type is required.';
+    }
+    if (!in_array($type, ACCOUNT_TYPES, true)) {
+        return 'Account Type must be one of: ' . implode(', ', ACCOUNT_TYPES) . '.';
+    }
+    return null;
+}
+
+function validate_starting_points(string $points): ?string
+{
+    if ($points === '') {
+        return 'Starting Points is required. Enter 0 for a new account with no points.';
+    }
+    if (!preg_match('/^[0-9]+$/', $points)) {
+        return 'Starting Points must be a whole number of 0 or more.';
+    }
+    $count = filter_var($points, FILTER_VALIDATE_INT);
+    if ($count === false || $count > POINTS_MAX) {
+        return 'Starting Points cannot be more than ' . number_format(POINTS_MAX) . '.';
+    }
+    return null;
+}
+
+function validate_customer(array $input): array
+{
+    $values = [
+        'username'        => input_string($input, 'username'),
+        'first_name'      => input_string($input, 'first_name'),
+        'last_name'       => input_string($input, 'last_name'),
+        'account_type'    => input_string($input, 'account_type'),
+        'starting_points' => input_string($input, 'starting_points'),
+    ];
+
+    $errors = array_filter([
+        'username'         => validate_username($values['username']),
+        'password'         => validate_password(input_password($input, 'password'), input_password($input, 'confirm_password')),
+        'first_name'       => validate_person_name($values['first_name'], 'First Name'),
+        'last_name'        => validate_person_name($values['last_name'], 'Last Name'),
+        'account_type'     => validate_account_type($values['account_type']),
+        'starting_points'  => validate_starting_points($values['starting_points']),
+    ]);
+
+    return [$values, $errors];
+}

@@ -4,6 +4,8 @@
  * Calls the functions in includes/validation.php directly. It never connects to the
  * database, so running it cannot add, change, or delete any records.
  */
+require_once __DIR__ . '/../includes/auth.php';
+require_login('../');
 require_once __DIR__ . '/../includes/validation.php';
 
 $validCard = [

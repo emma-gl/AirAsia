@@ -1,5 +1,7 @@
 <?php
 /* Use case: View a list of gift cards */
+require_once __DIR__ . '/includes/authorization.php';
+require_permission('view_cards');
 require_once __DIR__ . '/includes/db.php';
 
 $cards = $pdo->query('SELECT cardId, cardName, points FROM GIFTCARD ORDER BY cardName')->fetchAll();
@@ -21,7 +23,17 @@ require_once __DIR__ . '/includes/nav.php';
         <h1>Gift Cards</h1>
         <p class="sub-heading">Select a card to view more details</p>
       </div>
-      <a href="card-add.php" class="btn">Add Gift Card</a>
+      <div class="heading-actions">
+        <?php if (can('manage_cards')): ?>
+          <a href="card-add.php" class="btn">Add Gift Card</a>
+        <?php endif; ?>
+        <?php if (can('add_customer')): ?>
+          <a href="cust-add.php" class="btn btn-secondary">Add Customer</a>
+        <?php endif; ?>
+        <?php if (can('redeem')): ?>
+          <a href="redeem.php" class="btn">Redeem Gift Card</a>
+        <?php endif; ?>
+      </div>
     </div>
 
     <?php if ($statusMessage): ?>
@@ -29,7 +41,7 @@ require_once __DIR__ . '/includes/nav.php';
     <?php endif; ?>
 
     <?php if (!$cards): ?>
-      <p>No gift cards have been added yet. <a href="card-add.php">Add the first one.</a></p>
+      <p>No gift cards have been added yet.<?php if (can('manage_cards')): ?> <a href="card-add.php">Add the first one.</a><?php endif; ?></p>
     <?php else: ?>
       <ul class="card-grid">
         <?php foreach ($cards as $card): ?>

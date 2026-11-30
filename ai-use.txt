@@ -21,6 +21,21 @@ Invalid Points Required	Fails validation
 "
 - "Can you establish a PDO connection to the SQLite database?"
 
+HW4:
+- "can you create a password hashing function?"
+- "Can you ensure my login process stores only the values needed to identify the logged-in user and role, such as User ID, username, and role and calls session_regenerate_id(true) after?"
+-  "Can you ensure the app follows the following permissions?: 
+Function	Admin	Customer
+View Gift Card List and Gift Card Details	Yes	Yes
+Add Gift Cards	Yes	No
+Update Gift Cards	Yes	No
+Delete Gift Cards	Yes	No
+Add Customers	Yes	No
+View own profile and account points	No, unless required by the requirements document	Yes
+Redeem Gift Cards	No, unless required by the requirements document	Yes
+"
+- "For tests 09-17, can you list out the steps, expected result, and actual result (matching format as previous test cases) but leave the actual result and pass state empty?"
+
 3. How AI supported my work
 ---------------------------
 HW2: AI set up the code outline (file structure and links between pages) from my wireframes. Once the
@@ -30,12 +45,19 @@ HW3: AI did the following:
 - Wrote seed.sql using the ACCOUNT and GIFTCARD attributes from the requirements document.
 - Wrote the validation test harness.
 
+HW4:
+- AI wrote the password hashing function for when users create an account
+- Added the session actions (post successful login part)
+- Filled out the test-report.md with the new test cases leaving just the part to fill out for my testing
+
 4. Example of an AI suggestion I tested, changed, or rejected
 -------------------------------------------------------------
 HW2: My wireframe had "Delete Card" and "Add Customer" buttons, so the AI created files and forms for
 them. I deleted those because they were not in the scope of that assignment.
 
 HW3: The AI added a lot more use cases to the validation test harness then necessary which I consolidated.
+
+HW4: In the test-report.md it tested it on its own and filled out all the actual results, so I went back and followed the steps to confirm everything was correct.
 
 5. How I verified the final code and database behavior
 ------------------------------------------------------

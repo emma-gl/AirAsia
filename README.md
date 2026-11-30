@@ -74,21 +74,28 @@ The requirements document does not list allowed Card Type values, so this projec
 
 ## Use Case Traceability
 
-Use case names come from the AirAsia Requirements Document.
+Use case names come from the AirAsia Requirements Document. Two HW4 use cases are not listed in that document, so their names come from the HW4 assignment: "Log out of the system" and "View customer profile and points".
 
-| Use case | PHP page or pages | Database table | Test evidence |
+| Use case | PHP page or pages | Database table or tables | Test evidence |
 | --- | --- | --- | --- |
 | View a list of gift cards | `card-list.php` | GIFTCARD | Opened card-list.php and confirmed all 20 seeded cards appeared with image, name, and points, each linking to `card-details.php?card_id=…` (T02). |
 | View details of one gift card | `card-details.php` (with `includes/load-card.php`) | GIFTCARD | Opened `card-details.php?card_id=1` and confirmed every attribute matched the database row, with links to update, delete, and return to the list. Invalid and nonexistent IDs showed an error page (T03, T08). |
 | Add data for a new gift card | `card-add.php` (with `includes/card-form.php`, `includes/validation.php`) | GIFTCARD | Submitted valid Gift Card data and confirmed the new record appeared on card-list.php. Invalid data was rejected with error messages (T04, T07). |
 | Update data for one gift card | `card-update.php` (with `includes/card-form.php`, `includes/validation.php`) | GIFTCARD | Confirmed the form was prepopulated, saved new values, and was redirected to card-details.php showing the updated values (T05). |
 | Delete a card | `card-delete.php` | GIFTCARD | Confirmed opening the page by GET only shows the confirmation. Submitting the POST form removed the card and returned to card-list.php with one fewer card (T06). |
+| Login | `login.php`, `authenticate.php` | USER | Logged in successfully as Admin `bsmith` / `mysecret` and as Customer `pjones` / `acrobat`. Each was sent to card-list.php with navigation for their role. A wrong password or unknown username showed one general error and created no session (T09, T10, T11). |
+| Log out of the system | `logout.php` | Session only | After logout the user was returned to login.php with "You have been logged out.", and reopening customer-profile.php with the old session cookie redirected back to login.php (T12). |
+| Add a customer | `cust-add.php` | USER, ACCOUNT | As Admin, created customer `jdoe`. The USER row stores a `$2y$` bcrypt hash, not the password, and a linked ACCOUNT row was created. The new customer could log in, and a duplicate username was rejected (T14). |
+| View customer profile and points | `customer-profile.php` | USER, ACCOUNT, REDEMPTION | Logged in as Customer `test`, opened `customer-profile.php?user_id=2&account_id=2`, and saw only their own details and 3,200 points, not pjones's 48,000 (T17). |
+| Redeem gift cards | `redeem.php`, `process-redemption.php`, `redemption-success.php` | ACCOUNT, GIFTCARD, REDEMPTION | pjones redeemed the Starbucks e-Gift Card (5,000 points). A REDEMPTION row was inserted and the balance went from 48,000 to 43,000. A redemption without enough points changed nothing (T15, T16). |
 
 ### Notes on differences from the requirements document
 
 - **Update redirect:** The requirements document forwards to card-list after an update. The HW3 assignment's required workflow says to show card-details with the updated information, so this project does that.
 - **Delete page:** The requirements document describes card-delete as a PHP page with no HTML. HW3 requires a confirmation page with a POST form, so card-delete shows the card first and deletes it only after confirmation.
-- **Add Customer link:** The link to cust-add on card-list is left out because Add Customer belongs to HW4.
+- **Add Customer link:** card-list shows the link to cust-add only to Admins, because only Admins can add customers.
+- **Redeem gift cards:** The requirements document lists both Customer and Admin as roles for this use case, so both roles can redeem when they have a rewards account.
+- **Log out and customer profile:** These pages are required by HW4 but are not use cases in the requirements document. Only Customers can view the profile page.
 
 ## Testing
 
